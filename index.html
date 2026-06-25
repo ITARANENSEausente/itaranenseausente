@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itaranense Ausente | Minha Terra, Sempre no Coração</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= VARIÁVEIS DE CORES ================= */
+        :root {
+            --green-dark: #053A1B;
+            --green-light: #1A5C38;
+            --orange: #D65E18;
+            --cream: #F5F0E1;
+            --white: #FFFFFF;
+            --text-dark: #333333;
+        }
+
+        /* ================= RESET E BASES ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ================= ANIMAÇÕES GERAIS ================= */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(214, 94, 24, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(214, 94, 24, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(214, 94, 24, 0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= CABEÇALHO (NAVBAR) ================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            z-index: 1000;
+            transition: background 0.4s ease, padding 0.4s ease;
+        }
+
+        header.scrolled {
+            background: var(--green-dark);
+            padding: 10px 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo-nav img {
+            height: 60px;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-nav img:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .social-nav a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-left: 20px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-nav a:hover {
+            color: var(--orange);
+            transform: translateY(-5px);
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-light) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://i.postimg.cc/B68S8wLF/IMG-20260624-WA0006.jpg') center/cover no-repeat;
+            opacity: 0.1;
+            filter: blur(8px);
+            z-index: 0;
+        }
+
+        .hero-content {
+            z-index: 1;
+            animation: slideUp 1s ease-out forwards;
+        }
+
+        .hero-logo {
+            width: 300px;
+            max-width: 80%;
+            border-radius: 50%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            animation: float 6s ease-in-out infinite;
+            border: 5px solid var(--cream);
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            color: var(--cream);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn-social {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--orange);
+            color: var(--white);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 10px;
+            transition: all 0.3s ease;
+            animation: pulseGlow 2s infinite;
+        }
+
+        .btn-social:hover {
+            background: var(--cream);
+            color: var(--green-dark);
+            transform: scale(1.05) translateY(-5px);
+            animation: none;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* ================= SEÇÃO SOBRE ITARANA ================= */
+        .section-info {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            color: var(--green-dark);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '♥';
+            color: var(--orange);
+            display: block;
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+
+        .info-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 50px;
+        }
+
+        /* ================= CARDS TURÍSTICOS ================= */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            border-bottom: 5px solid var(--green-dark);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.15);
+            border-bottom: 5px solid var(--orange);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--orange);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .card h3 {
+            color: var(--green-dark);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ================= CURIOSIDADE DESTAQUE ================= */
+        .curiosity-banner {
+            background: var(--green-dark);
+            color: var(--cream);
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 80px;
+            border-radius: 20px;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .curiosity-banner i {
+            font-size: 3rem;
+            color: var(--orange);
+            margin-bottom: 20px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #111;
+            color: var(--white);
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-social a {
+            color: var(--white);
+            font-size: 2rem;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: var(--orange);
+        }
+
+        /* ================= RESPONSIVIDADE (MOBILE) ================= */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .btn-social {
+                display: flex;
+                width: 100%;
+                justify-content: center;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <a href="#" class="logo-nav">
+            <img src="https://i.postimg.cc/B68S8wLF/IMG-20260624-WA0006.jpg" alt="Logo Itaranense Ausente">
+        </a>
+        <div class="social-nav">
+            <a href="https://www.instagram.com/itaranenseausente?igsh=OXpxdzh0ZmI1c2p4" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/19RxVmbiBn/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <img src="https://i.postimg.cc/B68S8wLF/IMG-20260624-WA0006.jpg" alt="Itaranense Ausente" class="hero-logo">
+            <h1>Itaranense Ausente</h1>
+            <p>Minha terra, sempre no coração. O ponto de encontro de quem ama Itarana.</p>
+            
+            <a href="https://www.instagram.com/itaranenseausente?igsh=OXpxdzh0ZmI1c2p4" target="_blank" class="btn-social">
+                <i class="fab fa-instagram"></i> Siga no Instagram
+            </a>
+            <a href="https://www.facebook.com/share/19RxVmbiBn/" target="_blank" class="btn-social" style="background: var(--green-light);">
+                <i class="fab fa-facebook-f"></i> Curta no Facebook
+            </a>
+        </div>
+    </section>
+
+    <section class="section-info">
+        <h2 class="section-title animate-on-scroll">Descubra Nossa Itarana</h2>
+        <p class="info-text animate-on-scroll">
+            Um verdadeiro tesouro encravado na região serrana do Espírito Santo. Colonizada bravamente por imigrantes <strong>italianos, alemães e pomeranos</strong>, Itarana respira cultura e tradição. Formada por vales majestosos e montanhas de tirar o fôlego, nossa cidade emancipada em 1963 é o refúgio perfeito para quem busca belezas naturais exuberantes, esportes de aventura e a hospitalidade calorosa que só o interior capixaba tem.
+        </p>
+
+        <div class="cards-container">
+            
+            <div class="card animate-on-scroll">
+                <i class="fas fa-church card-icon"></i>
+                <h3>Igreja Matriz Nossa Senhora Auxiliadora</h3>
+                <p>Cartão postal da cidade! Construída em estilo rococó, abriga em seu altar um detalhe raríssimo: <strong>granito rosa</strong> trazido diretamente da Itália pelos imigrantes. Uma verdadeira obra de arte da fé.</p>
+            </div>
+
+            <div class="card animate-on-scroll">
+                <i class="fas fa-mountain-sun card-icon"></i>
+                <h3>Capela de Santa Luzia</h3>
+                <p>Erguida de forma impressionante no cume da Pedra Toma Vento, esta capelinha oferece aos visitantes e fiéis aquele que é considerado um dos <strong>pôr do sol mais deslumbrantes</strong> de todo o Espírito Santo.</p>
+            </div>
+
+            <div class="card animate-on-scroll">
+                <i class="fas fa-dove card-icon"></i>
+                <h3>Caminho das Pedras & Voo Livre</h3>
+                <p>Para os aventureiros! Conheça a imponente Pedra da Onça e a Rampa de Voo Livre José Bridi, localizada na Pedra do Penedo. Um cenário radical perfeito para saltos e trilhas inesquecíveis.</p>
+            </div>
+
+            <div class="card animate-on-scroll">
+                <i class="fas fa-mask card-icon"></i>
+                <h3>Tradições Inesquecíveis</h3>
+                <p>A cultura popular pulsa forte! O desfile do icônico bloco "Boi Juruba", as marchinhas do "Trio Pocotó" no carnaval e a mundialmente reconhecida hospitalidade do povo itaranense.</p>
+            </div>
+
+        </div>
+
+        <div class="curiosity-banner animate-on-scroll">
+            <i class="fas fa-gem"></i>
+            <h2>Você Sabia? O Brilho de Itarana pelo Mundo!</h2>
+            <p style="margin-top: 15px; font-size: 1.1rem; line-height: 1.6;">
+                A terra não é rica apenas em cultura, mas em pedras preciosas! Uma deslumbrante <strong>Pedra de Água-Marinha</strong> extraída diretamente das terras de Itarana compõe a coroa oficial da <strong>Rainha da Inglaterra</strong>, exposta no Museu de Londres.
+            </p>
+        </div>
+
+    </section>
+
+    <footer>
+        <h2 style="margin-bottom: 20px;">@itaranenseausente</h2>
+        <div class="footer-social">
+            <a href="https://www.instagram.com/itaranenseausente?igsh=OXpxdzh0ZmI1c2p4" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/19RxVmbiBn/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        <p style="margin-top: 20px; color: #777; font-size: 0.9rem;">
+            Itarana ES - Minha terra, sempre no coração. <br>
+            Desenvolvido com tecnologia e orgulho.
+        </p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Efeito de fundo transparente no Menu (Navbar) ao rolar a página
+            const header = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 2. Observer para animar elementos apenas quando aparecem na tela
+            const observerOptions = {
+                threshold: 0.2, // Dispara quando 20% do elemento estiver visível
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Para de observar depois que anima a primeira vez
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            // Aplica o observer em todos os elementos com a classe .animate-on-scroll
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
